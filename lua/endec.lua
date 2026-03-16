@@ -275,6 +275,23 @@ M.op_encode_url = function(mode)
     operator_callback(mode, "encode", "url", false)
 end
 
+--- Enable hover decode (shows decoded text above encoded strings on CursorHold).
+M.hover_enable = function()
+    require("endec.hover").enable()
+end
+
+--- Disable hover decode.
+M.hover_disable = function()
+    require("endec.hover").disable()
+end
+
+--- Toggle hover decode on/off.
+---
+--- @return boolean new enabled state
+M.hover_toggle = function()
+    return require("endec.hover").toggle()
+end
+
 --- Initialize the plugin and set initial configuration.
 ---
 --- @param cfg table
@@ -288,6 +305,25 @@ M.setup = function(cfg)
     config.setup(cfg)
 
     keymap.setup()
+
+    -- Enable hover if configured
+    if config.hover.enabled then
+        require("endec.hover").enable()
+    end
+
+    -- Register user commands
+    vim.api.nvim_create_user_command("EndecHoverEnable", function()
+        require("endec.hover").enable()
+    end, { desc = "Enable endec hover decode" })
+
+    vim.api.nvim_create_user_command("EndecHoverDisable", function()
+        require("endec.hover").disable()
+    end, { desc = "Disable endec hover decode" })
+
+    vim.api.nvim_create_user_command("EndecHoverToggle", function()
+        local enabled = require("endec.hover").toggle()
+        vim.notify("endec hover " .. (enabled and "enabled" or "disabled"))
+    end, { desc = "Toggle endec hover decode" })
 end
 
 return M
