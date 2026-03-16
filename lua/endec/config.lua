@@ -60,6 +60,35 @@ local config = {
 
         -- Encode URL in-place (visual mode)
         vencode_url_inplace = "gL",
+
+        -- Toggle hover decode (normal mode).
+        -- Set to empty string to disable.
+        hover_toggle = "",
+    },
+
+    -- Hover (virtual text above encoded strings) settings
+    hover = {
+        -- Whether to enable hover decode on setup.
+        -- When enabled, decoded content is shown as virtual text above
+        -- encoded strings when the cursor rests on them (CursorHold).
+        enabled = false,
+
+        -- Maximum number of decoded lines to display.
+        -- Longer content is truncated with a "... (N more lines)" indicator.
+        max_lines = 10,
+
+        -- Minimum length of encoded string to trigger hover.
+        -- Increase to reduce false positives on short words.
+        min_length = 4,
+
+        -- Highlight group for decoded text content.
+        highlight = "EndecHoverText",
+
+        -- Highlight group for header/footer decorations.
+        header_highlight = "EndecHoverHeader",
+
+        -- Encoding types to try, in order. First successful decode wins.
+        encodings = { "base64", "base64url", "url" },
     },
 
     -- Popup window settings

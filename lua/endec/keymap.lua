@@ -114,6 +114,14 @@ M.setup = function()
             vim.keymap.set("x", mapping.lhs, mapping.visual, { desc = mapping.name, silent = true })
         end
     end
+
+    -- Hover toggle keymap (normal mode only)
+    local hover_lhs = config.keymaps.hover_toggle
+    if hover_lhs ~= nil and #hover_lhs > 0 then
+        vim.keymap.set("n", hover_lhs, function()
+            require("endec").hover_toggle()
+        end, { desc = "Toggle hover decode" })
+    end
 end
 
 return M
